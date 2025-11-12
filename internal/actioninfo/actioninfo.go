@@ -24,6 +24,6 @@ func Info(dataset []string, dp DataParser) {
 		}
 
 		fmt.Println(info)
-		fmt.Println("---")
+		fmt.Println("---") // Добавлен разделитель
 	}
 }

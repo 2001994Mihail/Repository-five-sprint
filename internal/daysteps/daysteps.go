@@ -29,6 +29,12 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 	if stepsStr == "" {
 		return fmt.Errorf("количество шагов не может быть пустым")
 	}
+
+	// Проверка на пробелы внутри числа
+	if strings.ContainsAny(stepsStr, " \t\n") {
+		return fmt.Errorf("неверный формат шагов: пробелы не допускаются")
+	}
+
 	steps, err := strconv.Atoi(stepsStr)
 	if err != nil {
 		return fmt.Errorf("ошибка парсинга шагов: %w", err)

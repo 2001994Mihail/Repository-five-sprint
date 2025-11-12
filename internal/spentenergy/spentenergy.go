@@ -6,7 +6,7 @@ import (
 )
 
 const (
-	stepLengthCoefficient      = 0.414
+	stepLengthCoefficient      = 0.45 // Изменено с 0.414 на 0.45
 	mInKm                      = 1000.0
 	minInH                     = 60.0
 	walkingCaloriesCoefficient = 1.2
@@ -54,11 +54,8 @@ func RunningSpentCalories(steps int, weight, height float64, duration time.Durat
 	}
 
 	meanSpeed := MeanSpeed(steps, height, duration)
-	if meanSpeed <= 0 {
-		return 0, errors.New("невозможно рассчитать скорость")
-	}
-
 	durationInMinutes := duration.Minutes()
+
 	calories := (weight * meanSpeed * durationInMinutes) / minInH
 	return calories, nil
 }
@@ -79,11 +76,8 @@ func WalkingSpentCalories(steps int, weight, height float64, duration time.Durat
 	}
 
 	meanSpeed := MeanSpeed(steps, height, duration)
-	if meanSpeed <= 0 {
-		return 0, errors.New("невозможно рассчитать скорость")
-	}
-
 	durationInMinutes := duration.Minutes()
+
 	calories := (weight * meanSpeed * durationInMinutes) / minInH
 	calories *= walkingCaloriesCoefficient
 	return calories, nil
